@@ -15,9 +15,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Android SDK
+      - name: Configure Android SDK
         run: |
-          sdkmanager "platforms;android-36"
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36"
 
       - name: Grant Gradle permission
         run: chmod +x gradlew
@@ -30,3 +33,5 @@ jobs:
         with:
           name: MusicBridge
           path: app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+          
