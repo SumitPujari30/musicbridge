@@ -1,0 +1,22 @@
+name: Build MusicBridge
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-36"
+      - run: chmod +x gradlew
+      - run: ./gradlew assembleAsQQDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MusicBridge
+          path: app/build/outputs/apk/**/*.apk
+          
